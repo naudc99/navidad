@@ -243,9 +243,9 @@ $("next").addEventListener("click", () => {
 
 /* Contador de tiempo juntos */
 function tickCount(){
-  const n = new Date(), sy = START.getFullYear(), sm = START.getMonth(), sd = START.getDate();
-  let m = (n.getFullYear()-sy)*12 + (n.getMonth()-sm), anchor = new Date(sy, sm+m, sd);
-  if (anchor > n){ m--; anchor = new Date(sy, sm+m, sd); }
+  const n = new Date(), sy = START.getFullYear(), sm = START.getMonth(), sd = START.getDate(), sh = START.getHours(), si = START.getMinutes();
+  let m = (n.getFullYear()-sy)*12 + (n.getMonth()-sm), anchor = new Date(sy, sm+m, sd, sh, si);
+  if (anchor > n){ m--; anchor = new Date(sy, sm+m, sd, sh, si); }
   m = Math.max(0, m);
   const y = Math.floor(m/12), mo = m%12;
   let s = Math.max(0, Math.floor((n - anchor)/1000));
